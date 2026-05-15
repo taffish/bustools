@@ -1,4 +1,4 @@
-taf-bustools 0.45.1-r1
+taf-bustools 0.45.1-r2
 
 TAFFISH wrapper for bustools, a command line toolkit for manipulating BUS files
 from single-cell RNA-seq workflows.
@@ -6,7 +6,9 @@ from single-cell RNA-seq workflows.
 Usage:
   taf-bustools [TAF-APP-OPTION]
   taf-bustools
-  taf-bustools [BUSTOOLS-CMD] [BUSTOOLS-ARGS...]
+  taf-bustools -- [BUSTOOLS-OPTION...]
+  taf-bustools bustools [BUSTOOLS-CMD] [BUSTOOLS-ARGS...]
+  taf-bustools <COMMAND> [COMMAND-ARGS...]
 
 TAF app options:
   -h, --help       Show this help text
@@ -16,24 +18,25 @@ TAF app options:
 
 Upstream help:
   taf-bustools
-  taf-bustools version
-  taf-bustools cite
-  taf-bustools sort
-  taf-bustools correct
-  taf-bustools count
-  taf-bustools inspect
-  taf-bustools text
-  taf-bustools fromtext
+  taf-bustools bustools
+  taf-bustools bustools version
+  taf-bustools bustools cite
+  taf-bustools bustools sort
+  taf-bustools bustools correct
+  taf-bustools bustools count
+  taf-bustools bustools inspect
+  taf-bustools bustools text
+  taf-bustools bustools fromtext
 
 Recommended examples:
-  taf-bustools inspect output.bus
-  taf-bustools correct -w whitelist.txt -o corrected.bus output.bus
-  taf-bustools sort -t 8 -o sorted.bus corrected.bus
-  taf-bustools count -o counts -g t2g.txt -e matrix.ec -t transcripts.txt --genecounts sorted.bus
-  taf-bustools text -p output.bus
-  taf-bustools fromtext -o output.bus input.txt
-  taf-bustools compress -o sorted.busz sorted.bus
-  taf-bustools decompress -o sorted.bus sorted.busz
+  taf-bustools bustools inspect output.bus
+  taf-bustools bustools correct -w whitelist.txt -o corrected.bus output.bus
+  taf-bustools bustools sort -t 8 -o sorted.bus corrected.bus
+  taf-bustools bustools count -o counts -g t2g.txt -e matrix.ec -t transcripts.txt --genecounts sorted.bus
+  taf-bustools bustools text -p output.bus
+  taf-bustools bustools fromtext -o output.bus input.txt
+  taf-bustools bustools compress -o sorted.busz sorted.bus
+  taf-bustools bustools decompress -o sorted.bus sorted.busz
 
 Common bustools commands:
   sort          Sort a BUS file
@@ -57,6 +60,14 @@ Additional upstream commands and aliases:
 
 Notes:
   - This command runs bustools inside the TAFFISH container image.
+  - In TAFFISH command mode, the first non-option argument is treated as an
+    executable inside the container. bustools subcommands such as "sort" and
+    "count" are not standalone executables, so use
+    "taf-bustools bustools <SUBCOMMAND> ..." for normal bustools workflows.
+  - Do not use "taf-bustools sort ..."; use
+    "taf-bustools bustools sort ...".
+  - Use "--" before upstream options when an option may be handled by the
+    TAFFISH wrapper itself, such as "--help" or "--version".
   - bustools operates on BUS files and companion metadata such as matrix.ec,
     transcripts.txt, t2g.txt, and barcode on-list files.
   - This image intentionally does not include kallisto or kb-python. Those
@@ -71,7 +82,7 @@ Notes:
     runtime image.
 
 Container:
-  image: ghcr.io/taffish/bustools:0.45.1-r1
+  image: ghcr.io/taffish/bustools:0.45.1-r2
   supported backends: apptainer, podman, docker
   supported platforms: linux/amd64, linux/arm64
 

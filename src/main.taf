@@ -1,2 +1,2 @@
-<taf-app:container:ghcr.io/taffish/bustools:0.45.1-r1>
+<taf-app:container:ghcr.io/taffish/bustools:0.45.1-r2>
 bustools ::*ARGV*::
