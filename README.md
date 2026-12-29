@@ -1,33 +1,35 @@
-# taf-bustools
+# bustools
 
-TAFFISH wrapper for [bustools](https://github.com/BUStools/bustools), a command
-line toolkit for manipulating BUS files from single-cell RNA-seq workflows.
+bustools processes BUS records into count matrices for single-cell RNA sequencing.
 
-This repository packages upstream bustools 0.45.1 as a TAFFISH tool app. It
-builds bustools from the official `v0.45.1` source release in a Debian 12
-container image and exposes the upstream `bustools` command through the
-versioned `taf-bustools` command.
+> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
+
+**TAFFISH Tool** · `bustools` · `0.45.1-r2` · [Upstream](https://github.com/BUStools/bustools) · [TAFFISH Hub](https://taffish.github.io/en/apps/bustools/0.45.1-r2/)
+
+**[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
 ## Installation
 
-Install from the public TAFFISH Hub index:
+New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
+
+Container platforms: `linux/amd64`, `linux/arm64`.
 
 ```sh
 taf update
-taf install bustools
-```
-
-Install the exact release:
-
-```sh
 taf install bustools 0.45.1-r2
 ```
 
-For local testing before the app is published to the public index:
+## Quick Start
+
+Start in an empty working directory. The example creates a one-record `input.txt` file and writes `input.bus`.
 
 ```sh
-taf install --from .
+printf "AAAAAAAAAAAAAAAA\tCCCCCCCCCCCC\t0\t1\n" > input.txt
+taf-bustools-v0.45.1-r2 bustools fromtext -o input.bus input.txt
+taf-bustools-v0.45.1-r2 bustools text -p input.bus
 ```
+
+Compare the record printed in the terminal with `input.txt` to check the conversion to binary BUS and back.
 
 ## Usage
 
@@ -106,7 +108,61 @@ taf-bustools bustools count -o counts -e matrix.ec -t transcripts.txt sorted.bus
 Do not use `taf-bustools sort ...`; TAFFISH would look for a standalone
 `sort` executable in the container rather than running `bustools sort ...`.
 
-## Package
+### TAFFISH help
+
+```sh
+taf-bustools-v0.45.1-r2 --help
+```
+
+See [this release on TAFFISH Hub](https://taffish.github.io/en/apps/bustools/0.45.1-r2/) for the original help and, where available, structured guides, parameters and command previews.
+
+## Inputs and Outputs
+
+BUS records can be stored in binary form or as tab-delimited text. The gene count matrix example uses a sorted BUS file with `matrix.ec`, `transcripts.txt` and `t2g.txt` as companion files.
+
+## Technical Details
+
+Release: [v0.45.1-r2](https://github.com/taffish/bustools/tree/v0.45.1-r2) · [Package manifest](https://github.com/taffish/bustools/blob/dedda500badcba7bb56daa1d5b2ebfeaabf4aaf1/taffish.toml) · Image: `ghcr.io/taffish/bustools:0.45.1-r2`
+
+<details>
+<summary>Package overview</summary>
+
+TAFFISH wrapper for [bustools](https://github.com/BUStools/bustools), a command
+line toolkit for manipulating BUS files from single-cell RNA-seq workflows.
+
+This repository packages upstream bustools 0.45.1 as a TAFFISH tool app. It
+builds bustools from the official `v0.45.1` source release in a Debian 12
+container image and exposes the upstream `bustools` command through the
+versioned `taf-bustools` command.
+
+</details>
+
+<details>
+<summary>Installation notes and alternatives</summary>
+
+Install from the public TAFFISH Hub index:
+
+```sh
+taf update
+taf install bustools
+```
+
+Install the exact release:
+
+```sh
+taf install bustools 0.45.1-r2
+```
+
+To test a local source checkout instead:
+
+```sh
+taf install --from .
+```
+
+</details>
+
+<details>
+<summary>Package</summary>
 
 ```text
 name: bustools
@@ -116,7 +172,10 @@ kind: tool
 image: ghcr.io/taffish/bustools:0.45.1-r2
 ```
 
-## Container
+</details>
+
+<details>
+<summary>Container</summary>
 
 The container image is built from `docker/Dockerfile`. It starts from
 `debian:12-slim`, downloads the upstream `v0.45.1` source archive from GitHub,
@@ -165,19 +224,10 @@ image exposes the bustools binary, reports the pinned upstream version, includes
 the expected upstream command surface, and can read and write a minimal BUS
 file.
 
-## Upstream
+</details>
 
-- Project: bustools
-- Homepage: <https://www.kallistobus.tools/>
-- Manual: <https://kallisto.readthedocs.io/en/latest/manuals/bustools.html>
-- Source: <https://github.com/BUStools/bustools>
-- Releases: <https://github.com/BUStools/bustools/releases>
-- Release: <https://github.com/BUStools/bustools/releases/tag/v0.45.1>
-- Upstream license: BSD-2-Clause
-- Citation: Melsted et al. 2021, doi:10.1038/s41587-021-00870-2, PMID:33795888
-- BUS format background: Melsted et al. 2019, doi:10.1093/bioinformatics/btz279
-
-## Maintainer Notes
+<details>
+<summary>Maintainer Notes</summary>
 
 Useful checks before publishing:
 
@@ -191,6 +241,32 @@ docker run --rm ghcr.io/taffish/bustools:0.45.1-r2 bustools version
 docker run --rm ghcr.io/taffish/bustools:0.45.1-r2 bustools fromtext
 ```
 
+</details>
+
+## License and Citation
+
+TAFFISH packaging: `Apache-2.0`.
+
+Upstream license information: BSD-2-Clause.
+
+### Upstream
+
+- Project: bustools
+- Homepage: <https://www.kallistobus.tools/>
+- Manual: <https://kallisto.readthedocs.io/en/latest/manuals/bustools.html>
+- Source: <https://github.com/BUStools/bustools>
+- Releases: <https://github.com/BUStools/bustools/releases>
+- Release: <https://github.com/BUStools/bustools/releases/tag/v0.45.1>
+- Upstream license: BSD-2-Clause
+- Citation: Melsted et al. 2021, doi:10.1038/s41587-021-00870-2, PMID:33795888
+- BUS format background: Melsted et al. 2019, doi:10.1093/bioinformatics/btz279
+
+### Packaging and third-party terms
+
 The repository wrapper files are licensed under Apache-2.0. Upstream bustools
 is distributed under the BSD-2-Clause license, and third-party runtime
 components are distributed under their own upstream licenses.
+
+### Citing TAFFISH
+
+Han K et al. [TAFFISH: shell-native command-level reproducibility for bioinformatics](https://doi.org/10.1093/bioinformatics/btag825). *Bioinformatics*. 2026;42(12):btag825.
