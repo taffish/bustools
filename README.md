@@ -8,6 +8,10 @@ bustools processes BUS records into count matrices for single-cell RNA sequencin
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
+## What's Included
+
+bustools 0.45.1 provides `bustools` for BUS files and single-cell count matrices. Use `bustools sort` or `bustools count` to select a subcommand. kallisto and kb-python are separate packages.
+
 ## Installation
 
 New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
