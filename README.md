@@ -2,9 +2,14 @@
 
 bustools processes BUS records into count matrices for single-cell RNA sequencing.
 
-> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
+bustools is developed by the [bustools project](https://github.com/BUStools/bustools). [TAFFISH](https://taffish.com) maintains this package and its container images.
 
-**TAFFISH Tool** · `bustools` · `0.45.1-r2` · [Upstream](https://github.com/BUStools/bustools) · [TAFFISH Hub](https://taffish.github.io/en/apps/bustools/0.45.1-r2/)
+> If you find TAFFISH useful in your research, please [cite our paper](https://doi.org/10.1093/bioinformatics/btag825).
+
+**TAFFISH Tool** · `bustools` · `0.45.1-r2`
+
+📖 **Documentation** — Find installation instructions and package help on [TAFFISH Hub](https://taffish.github.io/en/apps/bustools/0.45.1-r2/).\
+📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/bustools) and [GHCR](https://github.com/taffish/bustools/pkgs/container/bustools).
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
