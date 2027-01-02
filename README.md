@@ -8,7 +8,7 @@ bustools is developed by the [bustools project](https://github.com/BUStools/bust
 
 **TAFFISH Tool** · `bustools` · `0.45.1-r2`
 
-📖 **Documentation** — Find installation instructions and package help on [TAFFISH Hub](https://taffish.github.io/en/apps/bustools/0.45.1-r2/).\
+📖 **Usage guide** — See how to install and use this version on [TAFFISH Hub](https://taffish.github.io/en/apps/bustools/0.45.1-r2/).\
 📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/bustools) and [GHCR](https://github.com/taffish/bustools/pkgs/container/bustools).
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
